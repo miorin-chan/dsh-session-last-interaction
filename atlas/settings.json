@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "owner": "@miorin/dsh-session-last-interaction",
+  "items": [
+    {
+      "id": "enabled",
+      "control": "switch",
+      "group": "@miorin/dsh-atlas-profile#sessions",
+      "surface": ["sidebar-list"],
+      "landmark": {
+        "text": {
+          "de": "Die Zeit am Ende jeder Sitzungszeile in der linken Seitenleiste.",
+          "en": "The time at the end of each session row in the left sidebar.",
+          "es": "La hora al final de cada fila de sesión en la barra lateral izquierda.",
+          "fr": "L’heure à la fin de chaque ligne de session dans le volet gauche.",
+          "ja": "左サイドバーの各セッション行の末尾に出る時刻です。",
+          "pt": "O tempo no fim de cada linha de sessão na barra lateral esquerda.",
+          "ru": "Время в конце строки каждого сеанса на левой боковой панели.",
+          "zh": "左侧栏每个会话行末尾的时间。"
+        }
+      },
+      "title": {
+        "de": "Zeit der letzten Interaktion",
+        "en": "Last interaction time",
+        "es": "Hora de la última interacción",
+        "fr": "Heure de la dernière interaction",
+        "ja": "最終やり取り時刻",
+        "pt": "Hora da última interação",
+        "ru": "Время последнего взаимодействия",
+        "zh": "上次交互时间"
+      },
+      "options": [
+        {
+          "id": "on",
+          "label": {
+            "de": "Ein",
+            "en": "On",
+            "es": "Activado",
+            "fr": "Activé",
+            "ja": "オン",
+            "pt": "Ativado",
+            "ru": "Вкл.",
+            "zh": "开启"
+          },
+          "target": { "enabled": true }
+        },
+        {
+          "id": "off",
+          "label": {
+            "de": "Aus",
+            "en": "Off",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "ja": "オフ",
+            "pt": "Desativado",
+            "ru": "Выкл.",
+            "zh": "关闭"
+          },
+          "target": { "enabled": false }
+        }
+      ]
+    }
+  ]
+}

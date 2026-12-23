@@ -11,6 +11,7 @@ Run `pnpm install --frozen-lockfile` in the source checkout to build it.
 In **Plugins** > **Add plugin**, choose this directory or use `install_bundle` for it.
 The bundle appears as **Last interaction time**.
 Disable it in **Plugins** to bring DSH's own times back.
+With Atlas Profile installed, the same switch also appears under **Sessions** on its page in **Settings**.
 
 ## What counts as an interaction
 
