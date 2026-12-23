@@ -7,12 +7,15 @@
  * `ISessions` offers no way to change a row's time. The concrete service behind `ctx.sessions` has
  * `handleSessionActivity`, the entry point for DSH's own `api-session/activity` event, which only
  * ever moves a time forward. When it is missing, DSH's own times stay and one warning is logged.
+ * Sending the time a row already has changes nothing but still publishes the list, which redraws the
+ * sidebar; `label-clock.ts` uses that to keep “now” and “5min” current.
  * See docs/IMPLEMENTATION.md.
  */
 import type { Context } from '@deepseek-ai/cordis'
 import type { ISessions } from '@deepseek-ai/dsh-api-session-controller/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import { TURN_ENDED_KEY, isTurnEndedAt } from '../lib/turn-ended.js'
+import { startLabelClock } from './label-clock'
 
 interface ActivitySink {
   handleSessionActivity(sessionId: SessionId, updatedAt: number): void
@@ -52,7 +55,9 @@ export function apply(ctx: Context): void {
     // Rows loaded before the plugin was enabled lack the projection.
     if (sessions.list.getSnapshot().phase === 'ready') void sessions.refresh()
     sync()
+    const stopClock = startLabelClock(sessions.list, (id, updatedAt) => { sessions.handleSessionActivity(id, updatedAt) })
     return () => {
+      stopClock()
       unsubscribe()
       // A fresh list brings DSH's own times back.
       void sessions.refresh()
