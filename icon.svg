@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="dshli-bubble" x1="6" y1="6" x2="24" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#84A3FA"/>
+      <stop offset="1" stop-color="#5164D2"/>
+    </linearGradient>
+    <mask id="dshli-cutout">
+      <rect width="36" height="36" fill="#fff"/>
+      <circle cx="25" cy="24" r="9" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#dshli-cutout)">
+    <path d="M9 6h16a4.5 4.5 0 0 1 4.5 4.5v9A4.5 4.5 0 0 1 25 24H13.4l-4.7 3.6c-.7.5-1.7 0-1.7-.9v-3.2a4.4 4.4 0 0 1-2.5-4v-9A4.5 4.5 0 0 1 9 6Z" fill="url(#dshli-bubble)"/>
+    <path d="M10.5 12.5h13" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <circle cx="25" cy="24" r="6.6" stroke="#22B573" stroke-width="2.2"/>
+  <path d="M25 20.4V24l2.5 1.6" stroke="#22B573" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

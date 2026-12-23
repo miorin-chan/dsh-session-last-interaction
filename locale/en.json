@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Last interaction time",
+    "description": "Session times in the sidebar count from the last interaction, not your last message. When a reply finishes, the time and the recent order update.",
+    "detail": "docs/DETAIL.md"
+  }
+}

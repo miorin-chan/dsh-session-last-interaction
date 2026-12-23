@@ -1,0 +1,5 @@
+# Activates the bundle. The Host half records when each turn ended; the Client half,
+# shipped through package.json `dsh.client`, applies that time to the session list.
+- insert:
+    - id: dsh-session-last-interaction
+      name: '@miorin/dsh-session-last-interaction'

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hora da última interação",
+    "description": "Na barra lateral, o tempo das sessões conta a partir da última interação, não da sua última mensagem. Quando uma resposta termina, o tempo e a ordem por recentes são atualizados."
+  }
+}

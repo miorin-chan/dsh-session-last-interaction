@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hora de la última interacción",
+    "description": "Las horas de las sesiones en la barra lateral cuentan desde la última interacción, no desde su último mensaje. Al terminar una respuesta, se actualizan la hora y el orden por recientes."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Zeit der letzten Interaktion",
+    "description": "Sitzungszeiten in der Seitenleiste zählen ab der letzten Interaktion statt ab Ihrer letzten Nachricht. Endet eine Antwort, werden Zeit und Reihenfolge nach Aktualität angepasst."
+  }
+}
