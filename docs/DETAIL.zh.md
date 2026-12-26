@@ -1,1 +1,1 @@
-<!-- 不配图：只改变原生时间标签的数值，截图看不出差别。仓库公开后补上使用指南链接。 -->
+[查看使用指南](https://github.com/miorin-chan/dsh-session-last-interaction/blob/main/README.zh.md)

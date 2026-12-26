@@ -1,1 +1,1 @@
-<!-- No image: only the value of the native time label changes. Link the guide once the repository is public. -->
+[View user guide](https://github.com/miorin-chan/dsh-session-last-interaction/blob/main/README.md)
