@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, mock, test } from 'node:test'
+import { createObservableSource, createTestContext, loadClientBundle } from '@miorin/dsh-plugin-test-kit'
 import { TURN_ENDED_KEY } from '../lib/turn-ended.js'
 
-/** Capture the module registration the browser module loader would receive. */
-let registration
-globalThis.window = { __ModuleLoader__: { load(entry) { registration = entry } } }
-await import('../client.js')
-
-assert.equal(registration.id, '@miorin/dsh-session-last-interaction')
-const plugin = registration.factory()
+const { plugin } = loadClientBundle(new URL('../client.js', import.meta.url), {
+  expectedId: '@miorin/dsh-session-last-interaction',
+})
 
 const MINUTE = 60_000, HOUR = 60 * MINUTE, DAY = 24 * HOUR
 
@@ -37,38 +34,31 @@ function show(visibilityState) {
  */
 function fakeSessions(input, { phase = 'ready', ignore = false } = {}) {
   const rows = Object.fromEntries(Object.entries(input).map(([id, row]) => [id, { id, ...row }]))
-  const listeners = new Set()
   const native = structuredClone(rows)
   const calls = []
   let refreshes = 0
-  let state
-  const publish = (next) => {
-    state = { phase, ids: Object.keys(next).filter(id => !next[id].child), byId: next }
-    for (const listener of [...listeners]) listener()
-  }
-  publish(rows)
+  const toState = next => ({ phase, ids: Object.keys(next).filter(id => !next[id].child), byId: next })
+  const source = createObservableSource(toState(rows))
+  const publish = (next) => { source.publish(toState(next)) }
   return {
     calls,
-    listeners,
     get refreshes() { return refreshes },
-    time: id => state.byId[id].updatedAt,
-    set(id, patch) { publish({ ...state.byId, [id]: { ...state.byId[id], ...patch } }) },
+    time: id => source.getSnapshot().byId[id].updatedAt,
+    set(id, patch) {
+      const byId = source.getSnapshot().byId
+      publish({ ...byId, [id]: { ...byId[id], ...patch } })
+    },
     service: {
-      list: {
-        getSnapshot: () => state,
-        subscribe(listener) {
-          listeners.add(listener)
-          return () => listeners.delete(listener)
-        },
-      },
+      list: source,
       handleSessionActivity(id, updatedAt) {
         calls.push([id, updatedAt])
-        const row = state.byId[id]
-        publish({ ...state.byId, [id]: ignore || updatedAt <= row.updatedAt ? { ...row } : { ...row, updatedAt } })
+        const byId = source.getSnapshot().byId
+        const row = byId[id]
+        publish({ ...byId, [id]: ignore || updatedAt <= row.updatedAt ? { ...row } : { ...row, updatedAt } })
       },
       async refresh() {
         refreshes++
-        publish(Object.fromEntries(Object.entries(state.byId)
+        publish(Object.fromEntries(Object.entries(source.getSnapshot().byId)
           .map(([id, row]) => [id, { ...row, updatedAt: native[id].updatedAt }])))
       },
     },
@@ -76,9 +66,12 @@ function fakeSessions(input, { phase = 'ready', ignore = false } = {}) {
 }
 
 function start(sessions) {
-  const disposers = []
-  plugin.apply({ sessions, effect(install) { disposers.push(install()) } })
-  return () => { for (const dispose of disposers) dispose() }
+  const ctx = createTestContext({ services: { sessions } })
+  plugin.apply(ctx)
+  return () => {
+    ctx.disposeSync()
+    ctx.assertClean()
+  }
 }
 
 const row = (updatedAt, endedAt, extra = {}) => ({ updatedAt, projectionValues: { [TURN_ENDED_KEY]: endedAt }, ...extra })
@@ -145,7 +138,7 @@ test('disabling restores the times DSH reports', () => {
   const stop = start(sessions.service)
   assert.equal(sessions.time('a'), 500)
   stop()
-  assert.equal(sessions.listeners.size, 0)
+  assert.equal(sessions.service.list.listenerCount, 0)
   assert.equal(sessions.time('a'), 100)
 })
 
@@ -155,7 +148,7 @@ test('without the activity entry point, DSH keeps its own times and one warning 
   const { list, refresh } = sessions.service
   start({ list, refresh })
   assert.equal(sessions.time('a'), 100)
-  assert.equal(sessions.listeners.size, 0)
+  assert.equal(sessions.service.list.listenerCount, 0)
   assert.equal(warn.mock.callCount(), 1)
 })
 
