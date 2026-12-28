@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-28
+
+- Validate turn end times with the shared host schema helper.
+- Minify the client bundle and generate a source map for debugging.
+
 ## 0.1.0
 
 - Count sidebar session times, hover cards, and recent order from the last interaction (your message

@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-session-last-interaction",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "Count sidebar session times from the last interaction: your message or the end of a reply.",
   "type": "module",
@@ -65,7 +65,7 @@
     "@deepseek-ai/dsh-api-session-controller": "0.4.0-rc.1",
     "@deepseek-ai/dsh-session": "0.4.0-rc.1",
     "@deepseek-ai/dsh-session-projection": "0.4.0-rc.1",
-    "@miorin/dsh-plugin-knobs-ui": "link:../../packages/dsh-plugin-knobs-ui",
+    "@miorin/dsh-plugin-knobs-ui": "0.1.5",
     "@miorin/dsh-plugin-test-kit": "0.1.1",
     "@types/node": "22.20.5",
     "esbuild": "0.28.2",
