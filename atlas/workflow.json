@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "text": {
+    "en": "Session times in the sidebar count from the last interaction, not your last message. When a reply finishes, the time and the recent order update.",
+    "zh": "侧栏会话旁的时间从上次交互算起，而不是从你上次发消息算起。每轮回复结束后，时间和最近排序随之更新。",
+    "ja": "サイドバーのセッション時刻を、最後に送信したメッセージではなく最後のやり取りから数えます。応答が終わると、時刻と新しい順の並びが更新されます。",
+    "de": "Sitzungszeiten in der Seitenleiste zählen ab der letzten Interaktion statt ab Ihrer letzten Nachricht. Endet eine Antwort, werden Zeit und Reihenfolge nach Aktualität angepasst.",
+    "es": "Las horas de las sesiones en la barra lateral cuentan desde la última interacción, no desde su último mensaje. Al terminar una respuesta, se actualizan la hora y el orden por recientes.",
+    "fr": "Dans la barre latérale, l’heure des sessions part de la dernière interaction et non de votre dernier message. À la fin d’une réponse, l’heure et l’ordre par récence sont mis à jour.",
+    "pt": "Na barra lateral, o tempo das sessões conta a partir da última interação, não da sua última mensagem. Quando uma resposta termina, o tempo e a ordem por recentes são atualizados.",
+    "ru": "Время сеансов на боковой панели отсчитывается от последнего взаимодействия, а не от вашего последнего сообщения. Когда ответ завершён, время и порядок по новизне обновляются."
+  }
+}
