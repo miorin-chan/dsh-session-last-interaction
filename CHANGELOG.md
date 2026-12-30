@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-30
+
+- Support DSH 0.4.1 and align the installation range and build dependencies with this release line.
+
 ## 0.1.1 — 2026-12-28
 
 - Validate turn end times with the shared host schema helper.
