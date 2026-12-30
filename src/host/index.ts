@@ -11,7 +11,8 @@ import { defineZodLikeSchema } from '@miorin/dsh-plugin-knobs-ui/host'
 import type { ZodType } from 'zod'
 import { TURN_ENDED_KEY, applyTurnEnded, isTurnEndedAt, type TurnEndedAt } from '../lib/turn-ended.js'
 
-export const inject = ['sessionProjections'] as const
+export const inject = ['sessionProjections'] satisfies (keyof Context)[]
+type PluginContext = Pick<Context, (typeof inject)[number]>
 
 /** The registry only calls `parse` and `safeParse`, so the Host needs no bundled zod. */
 const schema = defineZodLikeSchema<TurnEndedAt, ZodType<TurnEndedAt>>({
@@ -24,7 +25,7 @@ const schema = defineZodLikeSchema<TurnEndedAt, ZodType<TurnEndedAt>>({
 })
 
 /** The registration belongs to this plugin's fiber, so disabling the plugin releases it. */
-export async function apply(ctx: Context): Promise<void> {
+export async function apply(ctx: PluginContext): Promise<void> {
   await ctx.sessionProjections.register<typeof TURN_ENDED_KEY, TurnEndedAt>({
     key: TURN_ENDED_KEY,
     stateSchema: schema,

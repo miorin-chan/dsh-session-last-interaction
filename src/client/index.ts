@@ -25,9 +25,10 @@ function hasActivitySink(sessions: ISessions): sessions is ISessions & ActivityS
   return typeof (sessions as Partial<ActivitySink>).handleSessionActivity === 'function'
 }
 
-export const inject = ['sessions'] as const
+export const inject = ['sessions'] satisfies (keyof Context)[]
+type PluginContext = Pick<Context, (typeof inject)[number] | 'effect'>
 
-export function apply(ctx: Context): void {
+export function apply(ctx: PluginContext): void {
   const { sessions } = ctx
   if (!hasActivitySink(sessions)) {
     console.warn('[dsh-session-last-interaction] this DSH version has no session activity entry point; times are unchanged')
