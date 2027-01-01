@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-session-last-interaction",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "description": "Count sidebar session times from the last interaction: your message or the end of a reply.",
   "type": "module",
