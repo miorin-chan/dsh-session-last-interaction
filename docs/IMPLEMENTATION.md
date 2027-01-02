@@ -63,7 +63,7 @@ DSH 在重绘侧栏时才把时间换算成「刚刚」「5分钟」，自己没
 - `turn/end` 事件仍带 `time`，崩溃补写仍沿用最后一条事件的时间。
 - 未标记 `summary: false` 的投影仍出现在列表行的 `projectionValues` 中。
 
-运行 `npm test` 与 `npm run check` 后，
+运行 `pnpm test` 与 `pnpm run check` 后，
 在工作区根目录运行 `node tools/dsh-web-drive/verify-session-last-interaction.mts`。
 它在一次性 DSH 中依次检查工具调用期间、回复结束、刷新、页面闲置、重启、停用和重新启用时的侧栏时间，
 以及启用前就已结束的会话在打开前后的时间。
